@@ -13,11 +13,11 @@ function createTextItem(): BoardItem {
     zIndex: Date.now(),
     rotation: 0,
     content: {
-      html: '<p>Double-click to edit</p>',
+      html: '<ul><li>Double-click to edit</li></ul>',
       fontSize: 16,
       fontFamily: 'Inter, sans-serif',
-      bgColor: 'rgba(255, 255, 255, 0.95)',
-      textColor: '#1e1e2e',
+      bgColor: '#2d2640',
+      textColor: '#f0eaf8',
     } as TextContent,
   }
 }
@@ -82,7 +82,7 @@ export function ActionBar({ onOpenVideoModal }: ActionBarProps) {
 
   return (
     <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-50 animate-slide-up-delay-2">
-      <div className="flex items-center gap-0.5 bg-black/50 backdrop-blur-2xl rounded-full px-1.5 py-1.5 shadow-[0_8px_40px_rgba(0,0,0,0.5)] border border-white/[0.06]">
+      <div className="flex items-center gap-1 bg-black/50 backdrop-blur-2xl rounded-full px-2 py-1.5 shadow-[0_8px_40px_rgba(0,0,0,0.5)] border border-white/[0.06]">
         {/* Undo/Redo */}
         <button
           onClick={() => undo()}
@@ -105,25 +105,29 @@ export function ActionBar({ onOpenVideoModal }: ActionBarProps) {
 
         <button
           onClick={handleAddText}
-          className="flex items-center gap-2 px-4 py-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-full transition-all duration-200 text-[13px] font-medium"
+          className="flex items-center gap-2 px-5 py-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-full transition-all duration-200 text-[13px] font-medium"
           title="Add text card"
         >
           <Type size={15} />
           <span>Text</span>
         </button>
 
+        <div className="w-px h-5 bg-white/[0.06]" />
+
         <button
           onClick={handleAddImage}
-          className="flex items-center gap-2 px-4 py-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-full transition-all duration-200 text-[13px] font-medium"
+          className="flex items-center gap-2 px-5 py-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-full transition-all duration-200 text-[13px] font-medium"
           title="Upload image"
         >
           <ImagePlus size={15} />
           <span>Image</span>
         </button>
 
+        <div className="w-px h-5 bg-white/[0.06]" />
+
         <button
           onClick={onOpenVideoModal}
-          className="flex items-center gap-2 px-4 py-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-full transition-all duration-200 text-[13px] font-medium"
+          className="flex items-center gap-2 px-5 py-2 text-white/50 hover:text-white hover:bg-white/[0.08] rounded-full transition-all duration-200 text-[13px] font-medium"
           title="Add video"
         >
           <Video size={15} />

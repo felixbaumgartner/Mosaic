@@ -94,12 +94,12 @@ export function ContextMenu() {
 
   return (
     <div
-      className="fixed z-[9999] bg-black/70 backdrop-blur-xl rounded-xl border border-white/[0.08] shadow-2xl py-1.5 min-w-[180px]"
+      className="fixed z-[9999] bg-white/95 backdrop-blur-xl rounded-xl border border-violet-200/40 shadow-[0_8px_30px_rgba(120,80,160,0.12)] py-1.5 min-w-[180px]"
       style={{ left: menu.x, top: menu.y }}
     >
       {menuItems.map((item, index) => {
         if ('type' in item && item.type === 'divider') {
-          return <div key={index} className="my-1 border-t border-white/[0.06]" />
+          return <div key={index} className="my-1 border-t border-violet-100/60" />
         }
         if (!('label' in item)) return null
         const Icon = item.icon
@@ -109,8 +109,8 @@ export function ContextMenu() {
             onClick={item.action}
             className={`w-full flex items-center gap-2.5 px-3 py-1.5 text-[13px] transition-colors ${
               item.danger
-                ? 'text-red-400/80 hover:text-red-300 hover:bg-red-500/10'
-                : 'text-white/60 hover:text-white/90 hover:bg-white/[0.06]'
+                ? 'text-red-500/80 hover:text-red-600 hover:bg-red-50'
+                : 'text-gray-600 hover:text-gray-900 hover:bg-violet-50'
             }`}
           >
             <Icon size={14} />

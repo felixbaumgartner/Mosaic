@@ -1,11 +1,9 @@
-import { Palette, Check, CloudOff, Loader } from 'lucide-react'
+import { Check, CloudOff, Loader } from 'lucide-react'
 import { useBoardStore } from '../store/boardStore'
 
 export function Toolbar() {
   const boardName = useBoardStore((s) => s.board.name)
   const saveStatus = useBoardStore((s) => s.saveStatus)
-  const backgroundColor = useBoardStore((s) => s.board.backgroundColor)
-  const setBackgroundColor = useBoardStore((s) => s.setBackgroundColor)
 
   const statusConfig = {
     saved: { icon: Check, text: 'Saved', className: 'text-emerald-400' },
@@ -29,31 +27,11 @@ export function Toolbar() {
         <span className="text-white/30 text-sm">{boardName}</span>
       </div>
 
-      <div className="flex items-center gap-4">
-        <div className="flex items-center gap-1.5">
-          <StatusIcon size={12} className={status.className} />
-          <span className={`text-xs ${status.className}`}>
-            {status.text}
-          </span>
-        </div>
-
-        <div className="w-px h-4 bg-white/[0.06]" />
-
-        <div className="flex items-center gap-2">
-          <Palette size={13} className="text-white/20" />
-          <div className="relative">
-            <input
-              type="color"
-              value={backgroundColor}
-              onChange={(e) => setBackgroundColor(e.target.value)}
-              className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-            />
-            <div
-              className="w-5 h-5 rounded-md border border-white/[0.1] cursor-pointer transition-transform hover:scale-110"
-              style={{ backgroundColor }}
-            />
-          </div>
-        </div>
+      <div className="flex items-center gap-1.5">
+        <StatusIcon size={12} className={status.className} />
+        <span className={`text-xs ${status.className}`}>
+          {status.text}
+        </span>
       </div>
     </div>
   )

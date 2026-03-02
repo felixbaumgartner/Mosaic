@@ -34,14 +34,14 @@ function EmptyState() {
     <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
       <div className="text-center">
         <div className="animate-slide-up">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500/20 to-fuchsia-500/20 border border-white/[0.06] flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
-            <Sparkles size={28} className="text-violet-400/70 animate-breathe" />
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-400/20 to-fuchsia-400/20 border border-violet-300/20 flex items-center justify-center mx-auto mb-6 backdrop-blur-sm">
+            <Sparkles size={28} className="text-violet-500/50 animate-breathe" />
           </div>
         </div>
-        <h2 className="text-white/70 text-xl font-medium tracking-tight animate-slide-up-delay-1">
+        <h2 className="text-gray-700/70 text-xl font-medium tracking-tight animate-slide-up-delay-1">
           Your vision starts here
         </h2>
-        <p className="text-white/30 text-sm mt-2 max-w-xs mx-auto animate-slide-up-delay-2">
+        <p className="text-gray-500/50 text-sm mt-2 max-w-xs mx-auto animate-slide-up-delay-2">
           Add text, images, or videos to bring your goals to life
         </p>
       </div>
@@ -116,7 +116,7 @@ function TextContentRenderer({
 
   return (
     <div
-      className="w-full h-full p-4 overflow-hidden select-none"
+      className="w-full h-full p-4 overflow-hidden select-none text-card-content"
       style={{
         backgroundColor: content.bgColor,
         color: content.textColor,
@@ -378,9 +378,9 @@ export function Canvas() {
     >
       {/* Drop overlay */}
       {isDragOver && (
-        <div className="absolute inset-0 z-40 bg-violet-500/10 border-2 border-dashed border-violet-400/30 flex items-center justify-center pointer-events-none">
-          <div className="bg-black/60 backdrop-blur-md rounded-2xl px-8 py-4 border border-violet-400/20">
-            <p className="text-violet-300/80 text-sm font-medium">Drop files to add to board</p>
+        <div className="absolute inset-0 z-40 bg-violet-500/10 border-2 border-dashed border-violet-400/40 flex items-center justify-center pointer-events-none">
+          <div className="bg-white/80 backdrop-blur-md rounded-2xl px-8 py-4 border border-violet-300/30 shadow-lg">
+            <p className="text-violet-600/80 text-sm font-medium">Drop files to add to board</p>
           </div>
         </div>
       )}
@@ -408,24 +408,15 @@ export function Canvas() {
           <div
             className="w-full h-full relative"
             style={{
-              background: `
-                radial-gradient(ellipse at 20% 50%, rgba(120, 80, 200, 0.08) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 20%, rgba(100, 140, 240, 0.06) 0%, transparent 50%),
-                radial-gradient(ellipse at 60% 80%, rgba(200, 100, 180, 0.05) 0%, transparent 50%),
-                ${board.backgroundColor}
-              `,
-              backgroundAttachment: 'fixed',
+              background: `linear-gradient(135deg, #fdf6f0 0%, #f5e6f0 40%, #efe0f3 70%, #e8daf6 100%)`,
             }}
             onMouseDown={handleCanvasMouseDown}
           >
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
-                backgroundImage: `
-                  linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-                  linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px)
-                `,
-                backgroundSize: '40px 40px',
+                backgroundImage: `radial-gradient(circle, rgba(0,0,0,0.04) 1px, transparent 1px)`,
+                backgroundSize: '24px 24px',
               }}
             />
             {isEmpty && <EmptyState />}

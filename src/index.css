@@ -68,3 +68,22 @@ html, body, #root {
   background-size: 200% 200%;
   animation: gradientShift 8s ease infinite;
 }
+
+/* Text card bullet list styling */
+[contenteditable] ul,
+.text-card-content ul {
+  list-style: disc;
+  padding-left: 1.25em;
+  margin: 0;
+}
+
+[contenteditable] ul li,
+.text-card-content ul li {
+  margin-bottom: 0.15em;
+}
+
+[contenteditable] ul li::marker,
+.text-card-content ul li::marker {
+  color: inherit;
+  opacity: 0.5;
+}

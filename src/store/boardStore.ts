@@ -47,7 +47,7 @@ const MAX_HISTORY = 50
 const defaultBoard: Board = {
   id: crypto.randomUUID(),
   name: 'My Vision Board',
-  backgroundColor: '#0f0f13',
+  backgroundColor: '#fdf6f0',
   backgroundImageUrl: null,
   items: [],
 }
@@ -208,9 +208,10 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   loadFromStorage: () => {
     const saved = loadBoard()
     if (saved) {
+      const board = { ...saved, backgroundColor: defaultBoard.backgroundColor }
       set({
-        board: saved,
-        history: [{ board: saved }],
+        board,
+        history: [{ board }],
         historyIndex: 0,
         saveStatus: 'saved',
       })

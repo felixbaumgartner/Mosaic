@@ -212,8 +212,8 @@ function BoardItemRenderer({ item }: { item: BoardItem }) {
         })
       }}
       style={{ zIndex: item.zIndex }}
-      onMouseDown={handleMouseDown}
-      bounds={false}
+      onMouseDown={handleMouseDown as unknown as (e: MouseEvent) => void}
+      bounds={undefined}
       enableResizing={isSelected}
       disableDragging={isEditing}
       className="group"

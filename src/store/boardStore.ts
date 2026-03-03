@@ -11,6 +11,7 @@ interface BoardState {
   selectedItemId: string | null
   editingItemId: string | null
   saveStatus: 'saved' | 'saving' | 'unsaved'
+  isLoading: boolean
 
   // History
   history: HistoryEntry[]
@@ -38,7 +39,7 @@ interface BoardState {
   canRedo: () => boolean
 
   // Persistence
-  loadFromStorage: () => void
+  loadFromStorage: () => Promise<void>
   triggerSave: () => void
 }
 
@@ -83,6 +84,7 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   selectedItemId: null,
   editingItemId: null,
   saveStatus: 'saved',
+  isLoading: true,
   history: [{ board: defaultBoard }],
   historyIndex: 0,
 
@@ -205,16 +207,24 @@ export const useBoardStore = create<BoardState>((set, get) => ({
   canUndo: () => get().historyIndex > 0,
   canRedo: () => get().historyIndex < get().history.length - 1,
 
-  loadFromStorage: () => {
-    const saved = loadBoard()
-    if (saved) {
-      const board = { ...saved, backgroundColor: defaultBoard.backgroundColor }
-      set({
-        board,
-        history: [{ board }],
-        historyIndex: 0,
-        saveStatus: 'saved',
-      })
+  loadFromStorage: async () => {
+    set({ isLoading: true })
+    try {
+      const saved = await loadBoard()
+      if (saved) {
+        set({
+          board: saved,
+          history: [{ board: saved }],
+          historyIndex: 0,
+          saveStatus: 'saved',
+          isLoading: false,
+        })
+      } else {
+        set({ isLoading: false })
+      }
+    } catch (e) {
+      console.error('Failed to load board from database:', e)
+      set({ isLoading: false })
     }
   },
 
